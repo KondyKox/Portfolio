@@ -1,4 +1,5 @@
 import { SquareArrowOutUpRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { OTHER_PROJECTS, SELECTED_PROJECTS } from "../constants/projects";
 
 const ProjectsSection = () => {
@@ -12,8 +13,11 @@ const ProjectsSection = () => {
             const Icon = project.icon;
 
             return (
-              <div className="bg-surface-2 border-border border-2 p-4 rounded-2xl flex flex-col gap-2">
-                <div key={project.name}>
+              <div
+                key={project.name}
+                className="bg-surface-2 border-border border-2 p-4 rounded-2xl flex flex-col gap-2"
+              >
+                <div>
                   <h4 className="flex items-center gap-2 font-bold text-lg">
                     <Icon size={16} className="text-text-accent" />
                     {project.name}
@@ -21,13 +25,25 @@ const ProjectsSection = () => {
                   <span className="text-xs">{project.stack.join(" · ")}</span>
                 </div>
                 <p className="text-sm">{project.description}</p>
-                <a
-                  href={project.link}
-                  aria-label={project.name}
-                  className="flex items-center gap-2 text-xs text-text-accent"
-                >
-                  See project here <SquareArrowOutUpRight size={12} />
-                </a>
+                <div className="flex flex-wrap gap-4 text-xs text-text-accent">
+                  <a
+                    href={project.link}
+                    aria-label={`${project.linkText ?? "See project"}: ${project.name}`}
+                    className="flex items-center gap-2"
+                  >
+                    {project.linkText ?? "See project here"}{" "}
+                    <SquareArrowOutUpRight size={12} />
+                  </a>
+                  {project.repo && (
+                    <a
+                      href={project.repo}
+                      aria-label={`Source code: ${project.name}`}
+                      className="flex items-center gap-2"
+                    >
+                      Source code <FaGithub size={12} />
+                    </a>
+                  )}
+                </div>
               </div>
             );
           })}

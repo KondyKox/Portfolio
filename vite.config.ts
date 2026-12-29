@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "./", // relative paths, so the build works under /Portfolio/
   plugins: [
     react(),
     tailwindcss(),

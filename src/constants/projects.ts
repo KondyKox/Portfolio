@@ -5,9 +5,32 @@ import {
   Dices,
   Gamepad2,
   PawPrint,
+  BriefcaseBusiness,
+  type LucideIcon,
 } from "lucide-react";
 
-export const SELECTED_PROJECTS = [
+type SelectedProject = {
+  name: string;
+  stack: string[];
+  description: string;
+  link: string;
+  linkText?: string;
+  /** Source code, when `link` goes to a live site. */
+  repo?: string;
+  icon: LucideIcon;
+};
+
+export const SELECTED_PROJECTS: SelectedProject[] = [
+  {
+    name: "Job Saver",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Gemini API"],
+    description:
+      "Job-hunt tracker that fetches new offers every day, reads job postings from a link and writes cover letters with AI. The demo works without an account.",
+    link: "https://jobsaving.vercel.app/demo",
+    linkText: "Try the demo",
+    repo: "https://github.com/KondyKox/job-saver",
+    icon: BriefcaseBusiness,
+  },
   {
     name: "Flaszkopedia",
     stack: ["Next.js", "MongoDB", "NextAuth"],
