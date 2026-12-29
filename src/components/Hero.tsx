@@ -5,7 +5,8 @@ const BUTTONS_LINKS = [
   {
     text: "Download CV",
     icon: Download,
-    link: "/Konrad_Ciesielski_CV.pdf",
+    // BASE_URL, because the site lives under /Portfolio/ on GitHub Pages
+    link: `${import.meta.env.BASE_URL}Konrad_Ciesielski_CV.pdf`,
     download: true,
   },
   {
