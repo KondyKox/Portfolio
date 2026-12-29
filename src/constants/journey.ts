@@ -21,6 +21,11 @@ export const journey: TimelineItem[] = [
     description: "Roblox-ts, a public starter template for other game creators",
   },
   {
+    title: "Full stack from scratch",
+    description:
+      "Job Saver — PostgreSQL, a scraper, scheduled jobs, and AI cover letters",
+  },
+  {
     title: "Today",
     description: "Unity, Mirror, and working on a real project at Tosto Studio",
     current: true,
